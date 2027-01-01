@@ -239,13 +239,23 @@ test("callerPane accepts herdr pane ids and nothing else", () => {
   for (const bad of [undefined, "", "garbage", "not-a-pane", "w1M", "w1:t1", "w1:p1; rm -rf /", "../x", `w${"a".repeat(17)}:p1`, ["w1:p1"]]) assert.equal(callerPane(bad), undefined, String(bad));
 });
 
-test("the HTTP broker keeps terminal-browser whether or not the caller names its pane", async () => {
+test("the HTTP broker uses terminal-browser only when there is a herdr pane to open it beside", async () => {
   const { spawn } = await import("node:child_process");
   const dir = mkdtempSync(join(tmpdir(), "lb-http-"));
   const tokenFile = join(dir, "token");
+  // aac-listen exists only while this file does.
+  const approver = join(dir, "approver");
+  const herdr = join(dir, "herdr");
+  writeFileSync(herdr, `#!/bin/sh
+[ -e '${approver}' ] || exit 1
+case "$1 $2" in
+  "workspace list") echo '{"result":{"workspaces":[{"workspace_id":"wA","label":"aac-listen"}]}}' ;;
+  "pane list") echo '{"result":{"panes":[{"pane_id":"wA:p1","label":null}]}}' ;;
+esac
+`, { mode: 0o755 });
   const port = 47_000 + Math.floor(Math.random() * 1000);
   const p = spawn(process.execPath, [new URL("./server.mjs", import.meta.url).pathname, "--http", String(port)], {
-    env: { ...process.env, AGENT_LOGIN_BROKER_TOKEN_FILE: tokenFile, AGENT_LOGIN_BROKER_TERMINAL_BROWSER: process.execPath, AGENT_LOGIN_BROKER_SITES: "a.example" },
+    env: { ...process.env, AGENT_LOGIN_BROKER_TOKEN_FILE: tokenFile, AGENT_LOGIN_BROKER_HERDR: herdr, AGENT_LOGIN_BROKER_TERMINAL_BROWSER: process.execPath, AGENT_LOGIN_BROKER_SITES: "a.example" },
     stdio: "ignore",
   });
   try {
@@ -262,8 +272,10 @@ test("the HTTP broker keeps terminal-browser whether or not the caller names its
       }
       throw new Error("HTTP broker did not start");
     };
-    assert.match(await describe({}), /terminal-browser pane/);
+    assert.match(await describe({}), /Chromium window/);
     assert.match(await describe({ "x-agent-login-broker-pane": "w9:p9" }), /terminal-browser pane/);
+    writeFileSync(approver, "");
+    assert.match(await describe({}), /terminal-browser pane/);
   } finally {
     p.kill();
     rmSync(dir, { recursive: true });

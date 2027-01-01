@@ -141,7 +141,7 @@ Google（`google.*` のサイト）へのログインは最初から断ります
 
 - **承認**: `aac listen` を herdr の `aac-listen` という名前の workspace で動かしておくと、要求のたびにその workspace に画面を移して通知を出し、承認が済んだら元の場所に戻します（その間に自分で移動していれば戻しません）。
 - **`open_page`**: エージェントの herdr ペインの隣に terminal-browser のペインを分割します。窓はエージェントのペインごとに 1 つで、あなたが閉じるまで使い回します。**エージェントは `terminal-browser action` でこのページを操作できます**（Chromium の窓ではできません）。
-- **ペインが分からないとき**: herdr の外のエージェントと、Codex のプラグイン（Codex はプラグインの MCP サーバーに herdr のペインを渡しません）では、Chromium の窓を開きます。[HTTP モード](#http-モード)でペインのヘッダーが無いときは、`aac-listen` の隣に開きます。
+- **ペインが分からないとき**: herdr の外のエージェントと、Codex のプラグイン（Codex はプラグインの MCP サーバーに herdr のペインを渡しません）では、Chromium の窓を開きます。[HTTP モード](#http-モード)でペインのヘッダーが無いときは、`aac-listen` の隣に開きます。その workspace も無ければ Chromium の窓を開きます。
 - `AGENT_LOGIN_BROKER_TERMINAL_BROWSER` を存在しないパスにすると、常に Chromium の窓になります。
 
 ### おすすめの構成

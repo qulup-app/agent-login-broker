@@ -587,9 +587,10 @@ const hasTerminalBrowser = () => terminalBrowser ??= new Promise((resolve) =>
 // broker, the PANE_HEADER of each request for the shared HTTP broker. A stdio broker without
 // it (Codex does not pass HERDR_* to plugin servers; or an agent outside herdr) would borrow
 // aac-listen's pane, away from the agent, so it opens a Chromium window instead. An HTTP
-// caller that names no pane keeps aac-listen's.
+// caller that names no pane gets aac-listen's while there is one, else Chromium as well.
 let httpMode = false;
-const usesTerminalBrowser = async (pane) => (httpMode || !!pane) && hasTerminalBrowser();
+const usesTerminalBrowser = async (pane) =>
+  (!!pane || (httpMode && !!(await approverWorkspace())?.pane)) && hasTerminalBrowser();
 
 export const PANE_HEADER = "x-agent-login-broker-pane";
 // herdr pane ids look like `w1M:p2`; anything else is ignored rather than handed to herdr.

@@ -141,7 +141,7 @@ With [herdr](https://herdr.dev) and terminal-browser installed:
 
 - **Approvals**: run `aac listen` in a herdr workspace labelled `aac-listen`. On each request the broker focuses that workspace, shows a notification, and returns you to where you were once it is answered (unless you moved meanwhile).
 - **`open_page`**: splits a terminal-browser pane next to the agent's herdr pane, one window per agent pane, reused until you close it. **The agent can drive this page through `terminal-browser action`** (not the Chromium window).
-- **When the pane is unknown**: an agent outside herdr, and the Codex plugin (Codex does not pass the agent's herdr pane to plugin MCP servers), get a Chromium window. In [HTTP mode](#http-mode) without the pane header, the page opens beside `aac-listen`.
+- **When the pane is unknown**: an agent outside herdr, and the Codex plugin (Codex does not pass the agent's herdr pane to plugin MCP servers), get a Chromium window. In [HTTP mode](#http-mode) without the pane header, the page opens beside `aac-listen`, or in a Chromium window if there is no such workspace.
 - Point `AGENT_LOGIN_BROKER_TERMINAL_BROWSER` at a nonexistent path to always use the Chromium window.
 
 ### Recommended setup
