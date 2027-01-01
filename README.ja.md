@@ -8,7 +8,7 @@
 
 エージェントの代わりにログインして、結果だけを返す [MCP](https://modelcontextprotocol.io) サーバー（エージェントに新しいツールを足す仕組み）です。パスワードとワンタイムコードは、あなたが承認したとき（または、あなたが許可した自動承認の範囲内）だけ [Agent Access](https://github.com/bitwarden/agent-access)（`aac`）経由で取り出し、このプロセスの中で使って捨てます。ツールはパスワードもワンタイムコードもログイン状態も返しません。
 
-> **状態: 初期版（0.1.2）。macOS でのみ確認、Linux と Windows は未確認です。**
+> **状態: 初期版（0.1.3）。macOS でのみ確認、Linux と Windows は未確認です。**
 > パスワードを扱うツールです。使う前に[セキュリティと制限事項](#セキュリティと制限事項)を読んでください。
 
 ## 必要なもの
@@ -40,10 +40,10 @@
 ### 1. 最初に 1 回だけ行うこと
 
 1. **プラグインを入れる**: [導入](#導入)のとおりに入れ、エージェントを起動し直します。ツールの一覧（Claude Code なら `/mcp`）に `agent-login-broker` が出れば入っています。
-2. **Chromium を入れる**: 下のコマンドは 0.1.2 用です。別の版では、プラグインの版（エージェントのプラグイン一覧に出ます）に置き換えてください。版を付けない `npx playwright install chromium` は最新の Playwright 用を入れるので、合わないことがあります。
+2. **Chromium を入れる**: 下のコマンドは 0.1.3 用です。別の版では、プラグインの版（エージェントのプラグイン一覧に出ます）に置き換えてください。版を付けない `npx playwright install chromium` は最新の Playwright 用を入れるので、合わないことがあります。
 
    ```bash
-   npx -y -p agent-login-broker@0.1.2 playwright install chromium
+   npx -y -p agent-login-broker@0.1.3 playwright install chromium
    ```
 
 3. **`aac` をペアにする**: `aac` は Bitwarden CLI を通して保管庫を読むので、先に `bw login` しておきます。

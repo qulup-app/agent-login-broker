@@ -8,7 +8,7 @@ English | [日本語](README.ja.md)
 
 An [MCP](https://modelcontextprotocol.io) server (a plug-in that gives your AI agent new tools) that logs in on the agent's behalf and returns only the result. The password and one-time code are fetched through [Agent Access](https://github.com/bitwarden/agent-access) (`aac`) only when you approve it (or within an auto-approve you granted), used inside this process, and dropped. No tool returns the password, a one-time code, or the session.
 
-> **Status: early (0.1.2). Tested on macOS only; Linux and Windows are untested.**
+> **Status: early (0.1.3). Tested on macOS only; Linux and Windows are untested.**
 > It handles your passwords; read [Security and limits](#security-and-limits) before use.
 
 ## Requirements
@@ -40,10 +40,10 @@ Each plugin release pins the matching [npm](https://www.npmjs.com/package/agent-
 ### 1. Once
 
 1. **Install the plugin** as in [Install](#install), then restart the agent. Its tool list (`/mcp` in Claude Code) should show `agent-login-broker`.
-2. **Install Chromium.** The command is for 0.1.2; for another release, use the plugin's version (your agent's plugin list shows it). A plain `npx playwright install chromium` fetches the browser for the latest Playwright, which may not match.
+2. **Install Chromium.** The command is for 0.1.3; for another release, use the plugin's version (your agent's plugin list shows it). A plain `npx playwright install chromium` fetches the browser for the latest Playwright, which may not match.
 
    ```bash
-   npx -y -p agent-login-broker@0.1.2 playwright install chromium
+   npx -y -p agent-login-broker@0.1.3 playwright install chromium
    ```
 
 3. **Pair `aac`.** `aac` reads your vault through the Bitwarden CLI, so run `bw login` first.
